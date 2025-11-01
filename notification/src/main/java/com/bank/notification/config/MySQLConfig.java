@@ -1,20 +1,20 @@
 package com.bank.notification.config;
 
+import javax.sql.DataSource;
+
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import javax.sql.DataSource;
 import org.springframework.boot.jdbc.DataSourceBuilder;
 
 @Configuration
-@ConfigurationProperties(prefix = "spring.application.datasource")
+@ConfigurationProperties(prefix = "spring.datasource")
 public class MySQLConfig {
 
     private String url;
     private String username;
     private String password;
 
-    // Getters and setters for binding
     public String getUrl() { return url; }
     public void setUrl(String url) { this.url = url; }
 
