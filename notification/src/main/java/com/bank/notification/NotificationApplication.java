@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
-@EntityScan({"com.bank.account.entity", "com.bank.customer.entity"})
-@EnableJpaRepositories({"com.bank.account.repository", "com.bank.customer.repository"})
+@EntityScan("com.bank.common_domain.entity")
+@EnableJpaRepositories("com.bank.common_repository.repository")
 public class NotificationApplication {
     public static void main(String[] args) {
         SpringApplication.run(NotificationApplication.class, args);

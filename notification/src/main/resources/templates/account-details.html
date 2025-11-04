@@ -6,32 +6,34 @@
   <style>
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
-      background: #fcf8f5;
+      background: #ffffff;
       margin: 0;
-      padding: 0;
+      padding: 30px 15px;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
     }
     .outer-container {
-      background: linear-gradient(90deg, #ffae39 0%, #ff742b 100%);
+      background: #ffffff;
       padding: 16px;
       border-radius: 24px;
       box-sizing: border-box;
-      min-width: 340px;
+      width: 100%;
       max-width: 960px;
-      width: 96vw;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+      word-wrap: break-word;
     }
     .main-container {
       background: #fff;
       border-radius: 16px;
       box-sizing: border-box;
       padding: 38px 30px;
-      min-width: 220px;
       max-width: 820px;
       margin: 0 auto;
-      box-shadow: 0 4px 24px 0 rgba(255, 174, 57, 0.10);
+      box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.05);
     }
     h2 {
       color: #2680C0;
@@ -48,10 +50,12 @@
     .welcome-text b {
       color: #e13d74;
       font-weight: 700;
+      word-break: break-word;
     }
     table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       margin-bottom: 24px;
       background: #fff;
       border-radius: 10px;
@@ -63,6 +67,7 @@
       font-size: 1.08rem;
       padding: 14px 9px;
       vertical-align: middle;
+      word-break: break-word;
     }
     th {
       color: #1a237e;
@@ -74,7 +79,6 @@
       color: #151515;
       font-weight: bold;
       background: #f7f8fa;
-      word-break: break-word;
     }
     tr:nth-child(even) th, tr:nth-child(even) td {
       background: #eaf5ff;
@@ -89,10 +93,10 @@
       text-decoration: none;
       font-weight: bold;
       margin-left: 4px;
+      word-break: break-word;
     }
     @media (max-width: 720px) {
       .outer-container {
-        min-width: unset;
         border-radius: 14px;
         padding: 7px;
       }
@@ -100,21 +104,20 @@
         padding: 18px 8px;
         border-radius: 10px;
       }
-      table th, table td {
-        font-size: 0.98rem;
-        padding: 8px 6px;
-      }
       h2 {
         font-size: 1.21rem;
       }
       .welcome-text {
         font-size: 0.97rem;
       }
+      table th, table td {
+        font-size: 0.98rem;
+        padding: 8px 6px;
+      }
       .footer-text { font-size: 0.93rem; }
     }
     @media (max-width: 480px) {
       .outer-container {
-        min-width: 0;
         width: 100vw;
         border-radius: 0;
         padding: 0;
@@ -122,7 +125,10 @@
       .main-container {
         padding: 12vw 1vw 10vw 1vw;
         border-radius: 0;
-        min-width: 0;
+        max-width: 100%;
+      }
+      h2 {
+        font-size: 1.15rem;
       }
       table, table th, table td {
         font-size: 0.96rem;

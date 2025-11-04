@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>DFCL Bank - Update on Money Deposit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #ffffff;
+      margin: 0;
+      padding: 30px;
+      color: #212b36;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    .container {
+      background: white;
+      border-radius: 15px;
+      padding: 24px 32px;
+      box-shadow: 0 3px 12px rgba(20, 60, 180, 0.07);
+      max-width: 600px;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      border: 1px solid #eee;
+      word-wrap: break-word;
+    }
+    h2 {
+      color: #1e88e5; /* DFCL Bank Blue */
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin: 0 0 20px 0;
+      text-align: center;
+    }
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 18px 0;
+      color: #333;
+    }
+    strong.amount {
+      color: #1e88e5;
+      font-weight: 700;
+    }
+    strong.branch {
+      color: #555;
+      font-weight: 600;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 1rem;
+      color: #222;
+      text-align: center;
+    }
+    .footer strong {
+      color: #1e88e5;
+      font-weight: 700;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+      .container {
+        padding: 20px;
+      }
+      h2 {
+        font-size: 1.3rem;
+      }
+      p {
+        font-size: 0.95rem;
+      }
+    }
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+      h2 {
+        font-size: 1.1rem;
+      }
+      p {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Money Deposit Notification</h2>
+    <p>Dear <span th:text="${fullName}">Customer</span>,</p>
+    <p>
+      Amount <strong class="amount" th:text="${depositAmount}">0.00</strong> has been deposited
+      to your account from <strong class="branch" th:text="${branchName}">your DFCL Bank Branch</strong>.
+    </p>
+    <p>For any queries, please contact our customer support.</p>
+    <div class="footer">
+      <p>Thank you for banking with us.<br/>
+        <strong>DFCL Bank Team</strong>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

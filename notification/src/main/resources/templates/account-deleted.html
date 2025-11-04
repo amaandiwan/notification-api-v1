@@ -6,100 +6,92 @@
   <style>
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
-      background: #fcf8f5;
+      background: #ffffff;
       margin: 0;
-      padding: 0;
+      padding: 30px;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
+      color: #212b36;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
     }
-    .outer-container {
-      background: linear-gradient(90deg, #ffae39 0%, #ff742b 100%);
-      padding: 16px;
-      border-radius: 24px;
-      box-sizing: border-box;
-      min-width: 340px;
-      max-width: 960px;
-      width: 96vw;
-    }
-    .main-container {
-      background: #fff7f0;
-      border-radius: 12px;
-      box-sizing: border-box;
-      padding: 38px 30px 30px 30px;
-      min-width: 220px;
+    .container {
+      background: white;
+      border-radius: 15px;
+      padding: 24px 32px;
+      box-shadow: 0 3px 12px rgba(20, 60, 180, 0.07);
       max-width: 600px;
-      margin: 0 auto;
-      box-shadow: 0 4px 24px 0 rgba(255, 174, 57, 0.10);
-      border: 1px solid #f4c4a8;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      border: 1px solid #eee;
+      font-size: 16px;
+      word-wrap: break-word;
     }
     h2 {
-      color: #EC691F;
+      color: #d32f2f;
       font-weight: 700;
+      font-size: 1.8rem;
       margin-top: 0;
       margin-bottom: 22px;
-      font-size: 1.8rem;
       text-align: center;
     }
     p {
-      font-size: 1.15rem;
+      font-size: 1rem;
       line-height: 1.6;
       margin-bottom: 18px;
       color: #333;
     }
-    strong {
-      color: #C65317;
+    strong.blue {
+      color: #1e88e5;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .bank-name {
+      color: #1e88e5;
+      font-weight: 700;
     }
     @media (max-width: 600px) {
-      .outer-container {
-        min-width: unset;
-        border-radius: 14px;
-        padding: 7px;
+      body {
+        padding: 15px;
       }
-      .main-container {
-        padding: 18px 8px 18px 8px;
-        border-radius: 10px;
+      .container {
+        padding: 18px 20px;
       }
       h2 {
         font-size: 1.35rem;
         margin-bottom: 15px;
       }
       p {
-        font-size: 1rem;
+        font-size: 0.95rem;
       }
     }
     @media (max-width: 480px) {
-      .outer-container {
-        min-width: 0;
-        width: 100vw;
-        border-radius: 0;
-        padding: 0;
+      body {
+        padding: 12px;
       }
-      .main-container {
-        padding: 12vw 1vw 10vw 1vw;
-        border-radius: 0;
-        min-width: 0;
+      .container {
+        padding: 15px 12px;
+        border-radius: 10px;
       }
       h2 {
         font-size: 1.15rem;
       }
       p {
-        font-size: 0.96rem;
+        font-size: 0.9rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="outer-container">
-    <div class="main-container">
-      <h2>Your Account with DFCL Bank Has Been Closed</h2>
-      <p>Hi [[${fullName}]],</p>
-      <p>This email confirms that your account number: <strong>[[${accountId}]]</strong> has been successfully closed.</p>
-      <p>All your data will be permanently deleted, and you will not be charged further.</p>
-      <p>Thank you for banking with us. We hope to serve you again in the future.</p>
-      <p>Best regards,<br><strong>DFCL Bank</strong></p>
-    </div>
+  <div class="container">
+    <h2>Your Account with DFCL Bank Has Been Closed</h2>
+    <p>Hi <span th:text="${fullName}">Customer</span>,</p>
+    <p>This email confirms that your account number: <strong class="blue"><span th:text="${accountId}">XXXXXX</span></strong> has been successfully closed. All your data will be permanently deleted, and you will not be charged further.</p>
+    <p>Thank you for banking with us. We hope to serve you again in the future.</p>
+    <p>Best regards,<br><span class="bank-name">DFCL Bank Team</span></p>
   </div>
 </body>
 </html>

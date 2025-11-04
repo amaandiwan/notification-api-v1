@@ -1,6 +1,6 @@
 package com.bank.notification.controller;
 
-import com.bank.notification.model.AccountNotificationModel;
+import com.bank.common_domain.model.AccountNotificationModel;
 import com.bank.notification.service.NotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

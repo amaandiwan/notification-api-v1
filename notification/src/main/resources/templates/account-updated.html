@@ -2,45 +2,137 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Account Updated - DFCL Bank</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #ffffff;
+            color: #212b36;
+            margin: 0;
+            padding: 30px 15px;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 24px;
+            box-shadow: 0 3px 12px rgba(20, 60, 180, 0.07);
+            max-width: 800px;
+            margin: auto;
+            box-sizing: border-box;
+            word-wrap: break-word;
+        }
+        h2 {
+            color: #1e88e5;
+            margin-top: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        p {
+            margin-top: 16px;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 8px;
+            box-shadow: 0 0 8px #cfd8dc;
+            margin-top: 20px;
+        }
+        tr:nth-child(odd) {
+            background: #f5f5f5;
+        }
+        tr:nth-child(even) {
+            background: #e3f2fd;
+        }
+        td {
+            padding: 12px;
+            font-size: 1rem;
+            word-break: break-word;
+        }
+        .label {
+            color: #5c6bc0;
+            font-weight: 500;
+        }
+        .value {
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #222;
+        }
+        .footer span {
+            color: #1e88e5;
+            font-weight: 700;
+        }
+        @media(max-width: 600px){
+            body {
+                padding: 15px;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            p, td {
+                font-size: 0.95rem;
+            }
+        }
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            h2 {
+                font-size: 1rem;
+            }
+            p, td {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
 </head>
-<body style="font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(90deg, #FFD3AC 20%, #FF8600 100%); color:#212b36; padding: 30px;">
-  <div style="background: white; border-radius: 15px; padding: 24px; box-shadow: 0 3px 12px rgba(20,60,180,0.07);">
-    <h2 style="color:#1e88e5;">Dear <span th:text="${fullName}">Customer</span>,</h2>
+<body>
+  <div class="container">
+    <h2>Dear <span th:text="${fullName}">Customer</span>,</h2>
     <p>Your account details have been updated successfully.</p>
-    <table style="width:100%; border-collapse: separate; border-spacing: 0; border-radius: 8px; box-shadow: 0 0 8px #cfd8dc;">
-      <tr th:if="${updatedData.accountStatus != null}" style="background: #f5f5f5;">
-        <td style="padding:12px; color:#5c6bc0;">Account Status</td>
-        <td style="padding:12px; font-weight:bold; color:#1565c0;" th:text="${updatedData.accountStatus}"></td>
+    <table>
+      <tr th:if="${updatedData.accountStatus != null}">
+        <td class="label">Account Status</td>
+        <td class="value" th:text="${updatedData.accountStatus}"></td>
       </tr>
-      <tr th:if="${updatedData.accountType != null}" style="background: #e3f2fd;">
-        <td style="padding:12px; color:#5c6bc0;">Account Type</td>
-        <td style="padding:12px; font-weight:bold; color:#43a047;" th:text="${updatedData.accountType}"></td>
+      <tr th:if="${updatedData.accountType != null}">
+        <td class="label">Account Type</td>
+        <td class="value" th:text="${updatedData.accountType}"></td>
       </tr>
-      <tr th:if="${updatedData.balance != null}" style="background: #f5f5f5;">
-        <td style="padding:12px; color:#5c6bc0;">Balance</td>
-        <td style="padding:12px; font-weight:bold; color:#d84315;" th:text="${updatedData.balance}"></td>
+      <tr th:if="${updatedData.balance != null}">
+        <td class="label">Balance</td>
+        <td class="value" th:text="${updatedData.balance}"></td>
       </tr>
-      <tr th:if="${updatedData.branchName != null}" style="background: #e3f2fd;">
-        <td style="padding:12px; color:#5c6bc0;">Branch Name</td>
-        <td style="padding:12px; font-weight:bold; color:#00897b;" th:text="${updatedData.branchName}"></td>
+      <tr th:if="${updatedData.branchName != null}">
+        <td class="label">Branch Name</td>
+        <td class="value" th:text="${updatedData.branchName}"></td>
       </tr>
-      <tr th:if="${updatedData.ifscCode != null}" style="background: #f5f5f5;">
-        <td style="padding:12px; color:#5c6bc0;">IFSC Code</td>
-        <td style="padding:12px; font-weight:bold; color:#e65100;" th:text="${updatedData.ifscCode}"></td>
+      <tr th:if="${updatedData.ifscCode != null}">
+        <td class="label">IFSC Code</td>
+        <td class="value" th:text="${updatedData.ifscCode}"></td>
       </tr>
-      <tr th:if="${updatedData.dailyLimit != null}" style="background: #e3f2fd;">
-        <td style="padding:12px; color:#5c6bc0;">Daily Limit</td>
-        <td style="padding:12px; font-weight:bold; color:#43a047;" th:text="${updatedData.dailyLimit}"></td>
+      <tr th:if="${updatedData.dailyLimit != null}">
+        <td class="label">Daily Limit</td>
+        <td class="value" th:text="${updatedData.dailyLimit}"></td>
       </tr>
-      <tr th:if="${updatedData.transactionBlock != null}" style="background: #f5f5f5;">
-        <td style="padding:12px; color:#5c6bc0;">Transaction Block</td>
-        <td style="padding:12px; font-weight:bold; color:#e53935;" th:text="${updatedData.transactionBlock}"></td>
+      <tr th:if="${updatedData.transactionBlock != null}">
+        <td class="label">Transaction Block</td>
+        <td class="value" th:text="${updatedData.transactionBlock}"></td>
       </tr>
     </table>
-    <p style="font-size:16px; color:#222;">
-      Thank you for banking with us.<br/>
-      <span style="color:#1e88e5; font-weight:bold;">DFCL Bank Team</span>
-    </p>
+    <div class="footer">
+      <p>Thank you for banking with us.<br/> 
+         <span th:text="${bankName} + ' Team'"></span>
+      </p>
+    </div>
   </div>
 </body>
 </html>
