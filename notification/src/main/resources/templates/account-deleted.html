@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Account Closed - DFCL Bank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #ffffff;
+      margin: 0;
+      padding: 30px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #212b36;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    .container {
+      background: white;
+      border-radius: 15px;
+      padding: 24px 32px;
+      box-shadow: 0 3px 12px rgba(20, 60, 180, 0.07);
+      max-width: 600px;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      border: 1px solid #eee;
+      font-size: 16px;
+      word-wrap: break-word;
+    }
+    h2 {
+      color: #d32f2f;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-top: 0;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      color: #333;
+    }
+    strong.blue {
+      color: #1e88e5;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .bank-name {
+      color: #1e88e5;
+      font-weight: 700;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+      .container {
+        padding: 18px 20px;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-bottom: 15px;
+      }
+      p {
+        font-size: 0.95rem;
+      }
+    }
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+      .container {
+        padding: 15px 12px;
+        border-radius: 10px;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+      p {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Your Account with DFCL Bank Has Been Closed</h2>
+    <p>Hi <span th:text="${fullName}">Customer</span>,</p>
+    <p>This email confirms that your account number: <strong class="blue"><span th:text="${accountId}">XXXXXX</span></strong> has been successfully closed. All your data will be permanently deleted, and you will not be charged further.</p>
+    <p>Thank you for banking with us. We hope to serve you again in the future.</p>
+    <p>Best regards,<br><span class="bank-name">DFCL Bank Team</span></p>
+  </div>
+</body>
+</html>

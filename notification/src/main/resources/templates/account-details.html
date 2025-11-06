@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Account Details - DFCL Bank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #ffffff;
+      margin: 0;
+      padding: 30px 15px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    .outer-container {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 24px;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 960px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+      word-wrap: break-word;
+    }
+    .main-container {
+      background: #fff;
+      border-radius: 16px;
+      box-sizing: border-box;
+      padding: 38px 30px;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      color: #2680C0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      margin-top: 0;
+    }
+    .welcome-text {
+      font-size: 1.12rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .welcome-text b {
+      color: #e13d74;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-bottom: 24px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: none;
+    }
+    th, td {
+      text-align: left;
+      font-size: 1.08rem;
+      padding: 14px 9px;
+      vertical-align: middle;
+      word-break: break-word;
+    }
+    th {
+      color: #1a237e;
+      font-weight: 500;
+      width: 200px;
+      background: #f7f8fa;
+    }
+    td {
+      color: #151515;
+      font-weight: bold;
+      background: #f7f8fa;
+    }
+    tr:nth-child(even) th, tr:nth-child(even) td {
+      background: #eaf5ff;
+    }
+    .footer-text {
+      margin-top: 10px;
+      font-size: 1.06rem;
+      color: #222;
+    }
+    .footer-link {
+      color: #2680C0;
+      text-decoration: none;
+      font-weight: bold;
+      margin-left: 4px;
+      word-break: break-word;
+    }
+    @media (max-width: 720px) {
+      .outer-container {
+        border-radius: 14px;
+        padding: 7px;
+      }
+      .main-container {
+        padding: 18px 8px;
+        border-radius: 10px;
+      }
+      h2 {
+        font-size: 1.21rem;
+      }
+      .welcome-text {
+        font-size: 0.97rem;
+      }
+      table th, table td {
+        font-size: 0.98rem;
+        padding: 8px 6px;
+      }
+      .footer-text { font-size: 0.93rem; }
+    }
+    @media (max-width: 480px) {
+      .outer-container {
+        width: 100vw;
+        border-radius: 0;
+        padding: 0;
+      }
+      .main-container {
+        padding: 12vw 1vw 10vw 1vw;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+      table, table th, table td {
+        font-size: 0.96rem;
+        padding: 6px 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-container">
+    <div class="main-container">
+      <h2>Dear <span th:text="${fullName}"></span>,</h2>
+      <div class="welcome-text">
+        We're excited to welcome you to <b th:text="${bankName}"></b>! Below are your account details:
+      </div>
+      <table>
+        <tr>
+          <th>Customer ID</th>
+          <td><span th:text="${account.customerId}"></span></td>
+        </tr>
+        <tr>
+          <th>Account Number</th>
+          <td><span th:text="${account.accountId}"></span></td>
+        </tr>
+        <tr>
+          <th>Account Type</th>
+          <td><span th:text="${account.accountType}"></span></td>
+        </tr>
+        <tr>
+          <th>Branch Name</th>
+          <td><span th:text="${account.branchName}"></span></td>
+        </tr>
+        <tr>
+          <th>IFSC Code</th>
+          <td><span th:text="${account.ifscCode}"></span></td>
+        </tr>
+      </table>
+      <div class="footer-text">
+        Thank you for banking with us.<br>
+        <span class="footer-link" th:text="${bankName} + ' Team'"></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
