@@ -87,7 +87,7 @@ public class NotificationService {
 				ctx.setVariable("depositAmount", request.getBalance());
 				ctx.setVariable("branchName", account.getBranchName());
 
-				subject = "DFCL Bank - Amount " + request.getBalance() + " is deposited to your account";
+				subject = "DFCL Bank - Your Current Balance is "+ request.getBalance();
 
 				// Assume you have a separate template named "account-balance-update"
 				htmlContent = templateEngine.process("account-balance-update", ctx);
